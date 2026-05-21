@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ecommerce</title>
+    <style>
+        body{
+            margin: 0;
+            font-family: Arial;
+            background: rgb(21, 4, 56);
+        }
+
+
+        /*header*/
+        
+
+        /* container */
+        .product-container {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+       gap: 20px;
+       padding: 40px;
+        }
+
+        /* card */
+        .card{
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeup 0.8s forwards;
+            height: 350px;
+        }
+
+        /* stagger effect */
+        .card:nth-child(1){ animation-delay: 0.2s; }
+        .card:nth-child(2){ animation-delay: 0.4s; }
+        .card:nth-child(3){ animation-delay: 0.6s; }
+        .card:nth-child(4){ animation-delay: 0.8s; }
+
+        /* image */
+        .image{
+            height: 180px;
+            border-radius: 100%;
+            margin-bottom:15px;
+            background: #602020;
+            width: 25%;
+            height: 100px;
+
+        }
+
+        /* shimmer effect */
+       
+        /* button*/
+        button{
+            background: #111;
+            color: azure;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: red;
+            transform: scale(1.1);
+        }
+        .card:hover{
+            transform: perspective(100px) rotate(8deg) scale(1.05);
+            transition: 0.5s;
+        }
+
+        /* animations */
+        @keyframes fadeup {
+
+            to {
+                transform: translateY(0);
+                opacity: 2;
+            }
+        }
+
+        @keyframes shimmer {
+            100%{
+                left: 100%;
+            }
+        }
+
+        .what{
+         text-align: center;
+         color: white;
+        }
+        .lorem1{
+     text-align: center;
+     color: white;
+        }
+
+        .lorem2{
+     text-align: center;
+     color: white;
+        }
+
+    .satu{
+        background-image: url(../minuman\ 2.jpg);
+    }
+    .dua{
+        background-image: url(../kopi.png);
+    }
+    .tiga{
+        background-image: url(../minuman\ 1.jpg);
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="what"><h1>What People Say</h1></div>
+        <div class="lorem1"><h6>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Placeat qui aliquid ducimus similique!</h6></div>
+        <div class="lorem2"><h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat voluptatem iusto tota </h6></div>
+    </header>
+    <section class="product-container">
+        <div class="card">
+            <div class="image shimer dua "></div>
+            <h3>ronaldo</h3>
+            <p class="price"><h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque non ut sint iure delectus velit aut fugiat maiores dolorem laboriosam. Voluptatum vero dolor ab vel? Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed, iusto? Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas accusamus unde pariatur dignissimos explicabo suscipit cupiditate. Eius, error ratione, esse dolores molestias repudiandae iure facilis numquam officiis, dolorum magni illo.</h6></p>
+        
+        </div>
+
+        <div class="card">
+        <div class="image shimmer satu "></div>
+        <h3>sarah stepson</h3>
+        <p class="price"><h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro, voluptatum rem aliquid magni cum maxime consequatur voluptate officia numquam, sint dicta temporibus esse ducimus? Voluptatem. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Maxime, Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laborum vitae ab possimus assumenda sunt in eligendi suscipit accusantium illum, nemo iusto consequatur quibusdam, architecto quia quam recusandae? Quia, molestiae tenetur!</h6></p>
+        
+        </div>
+
+        <div class="card">
+            <div class="image shimmer tiga "></div>
+            <h3>henry</h3>
+            <p class="price"><h6>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Officia molestias itaque, facere temporibus laborum corrupti quia voluptatem culpa voluptas praesentium veniam provident quibusdam eaque. Ipsum! Lorem ipsum dolor, sit amet consectetur adipisicing elit. Voluptates, quo. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam, autem?Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolor voluptas adipisci minus ullam! Quo, rem accusantium. Aliquam optio nam vitae.</h6></p>
+          
+        </div>
+
+        
+
+    </section>
+</body>
+</html>

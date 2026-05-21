@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kopi uy</title>
+    <style>
+       body{
+        background-color:whitesmoke ;
+       }
+        
+        /*header*/
+        
+
+        /* container */
+        .product-container {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+       gap: 20px;
+       padding: 40px;
+        }
+
+        /* card */
+        .card{
+           
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeup 0.8s forwards;
+            margin-top: 100px;
+        }
+
+        /* stagger effect */
+        .card:nth-child(1){ animation-delay: 0.2s; }
+        .card:nth-child(2){ animation-delay: 0.4s; }
+        .card:nth-child(3){ animation-delay: 0.6s; }
+        .card:nth-child(4){ animation-delay: 0.8s; }
+
+        /* image */
+        
+        
+
+        /* shimmer effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+            
+        }
+
+        .shimmer::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(900deg,transparent,rgba(255,255,255,0.5),transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* button*/
+      
+
+        button:hover{
+            background: red;
+            transform: scale(1.1);
+        }
+        .card:hover{
+            transform: perspective(100px) rotate(8deg) scale(1.05);
+            transition: 0.5s;
+        }
+
+        /* animations */
+        @keyframes fadeup {
+
+            to {
+                transform: translateY(0);
+                opacity: 2;
+            }
+        }
+
+        @keyframes shimmer {
+            100%{
+                left: 100%;
+            }
+        }
+         .navbar{
+            background: transparent; 
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            padding:  0 2rem;
+            height: 70px;
+        }
+        .navbar .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: rgb(32, 29, 14);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar .nav-links li {
+            margin-left: 2rem;
+        }
+        .navbar .nav-links a{
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition:  all 0.3  ease; 
+            padding: 0.5rem 0;
+        }
+
+        .navbar .nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(45deg purple, rgb(77, 38, 38));
+    transition: witdh o.3 ease;
+     }
+     .navbar .nav-links a:hover::after {
+        width: 100%;
+     }
+
+
+     .navbar .nav-links a:hover {
+        color: #667eea;
+        transform: translateY(-2px);
+     }
+
+
+    .navbar .nav-links a.active {
+        color: #667eea;
+    }
+
+    .navbar .nav-links a.active::after {
+        width: 100%;
+    }
+    .navbar .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: rgb(32, 29, 14);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .image1{
+            height: 50px;
+            margin-bottom: 15px;
+            background: #333;
+            width: 20%;
+        }
+        .image2{
+            height: 50px;
+            margin-bottom: 15px;
+            background: #09aa41;
+            width: 20%;
+        }
+        .image3{
+            height: 50px;
+            margin-bottom: 15px;
+            background: #300c53;
+            width: 20%;
+        }
+        .apa{
+            text-align: center;
+            margin-top: -400px;
+            margin-left: 350px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar"  >
+        <a href="#" class="logo">Review</a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+     <ul class="nav-links">
+        <li><a href="home" class="active">home</a></li>
+        <li><a href="about">about</a></li>
+        <li><a href="services">home</a></li>
+        <li><a href="contact">contact</a></li>
+       </ul>
+    </nav>
+     <div class="bohr"></div>
+
+    
+<section class="product-container"">      
+        </div>
+
+        <div class="card">
+        <div class="image1 shimmer"></div>
+        <h3></h3>
+        <p class="price">rp 299.000</p>
+      
+        </div>
+
+        <div class="card">
+            <div class="image2 shimmer"></div>
+            <h3>Bagas Renaldo</h3>
+           
+             
+        </div>
+
+        <div class="card">
+            <div class="image3 shimmer"></div>
+            <h3>Rena Oktaviana</h3>
+            <h5>karyawan swasta</h5>
+            <h6>"asik buat sm tmn2 tempatnya nyaman dan yang bikin seru banyak game2nya yang bisa dimainkan bareng tmn2 atau saudara menunnya enak2 pokoknya recomended banget deh tempatnya wajib coba guys!!! pelayanannya ramah banget"</h6>
+          
+             
+        </div>
+
+        <div class="apa"><h1>Apa Kata Mereka</h1></div>
+     
+    </section>
+</body>
+</html>

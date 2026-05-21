@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coffee shop</title>
+    <style>
+       * {
+            box-sizing: border-box;
+        }
+        .body{
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: white;
+            background: black;
+        }
+        .site-header{
+            position: fixed;
+            border: 2px solid brown;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 25px 480px;
+            /* deg itu adalah derajat di dalam css */
+  background:linear-gradient(brown,red,white);
+        }
+
+        .brand{
+            border: 2px solid green;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 45px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .nav{
+            border: 2px solid green;
+            display: flex;
+             /* gap untuk memisakan karakter/text */
+            gap: 23px;
+        }
+
+        .nav{
+            color: antiquewhite;
+            text-decoration:none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav a .active{
+            color:yellow ;
+
+
+        }
+
+        .nav a::after{
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0px;
+            top: 0px;
+            width: 3px;
+            height: 2px;
+            background: orange;
+            transition: width 0.3s ease;
+        }
+        .nav a:hover::after{
+          width: 100%;
+        }
+
+        .hero{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 5px solid green;
+            padding: 140px 28px 80px;
+            background-image: url(kopek.jpeg);
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+        }
+
+        .hero:before{
+            content: "";
+            position: absolute;
+            background-color: black;
+            /*z-index digunakan untuk garis miring/vertika pada index*/
+            /* y index digunakan untuk garis mendatar/horizontal pada index*/
+            z-index: 0;
+            inset: 0;
+
+        }
+
+        .hero-inner{
+            position: relative;
+ /*z-index digunakan untuk garis miring/vertika pada index*/
+            /* y index digunakan untuk garis mendatar/horizontal pada index*/
+z-index: 10
+;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      border: 2px solid grey;
+      font-size: 30px;
+      color: azure;
+        }
+
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">COFFEE</div>
+        <nav class="nav">
+            <a href="">home</a>
+              <a href="">about</a>
+                <a href="">service</a>
+                  <a href="">menu</a>
+                    <a href="">contact</a>
+        </nav>
+    </header>
+
+
+        <main>
+            <section class="hero" role="banner">
+                <div class="arrow-left"></div>
+                <div class="hero-inner">
+                    <div class="subhead">up have been serving</div>
+                    <div class="headline">COFFEE</div>
+                    <div class="since">Since 1950</div>
+                  </div>
+            </section>
+        </main>
+  
+</body>
+</html>

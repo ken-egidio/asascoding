@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>property for css</title>
+</head>
+<body>
+    <!--css internal--> 
+    <style>
+        /*kalau ada margin atur jaraak dari luar
+        margin : tpo,right,bottom, left
+        margin : top/bottom , right /left
+        margin : top/bottom/right/left
+
+        padding : atur jarak dari dalam
+        padding: top, right, bottom, left
+        margin: top/bottom, right/left
+        margin top/bottom/right/left*/
+        body{
+            margin: 0;
+            padding: 0;
+            background-color: aquamarine;
+        }
+        .container{
+            background-color: brown;
+            /* width adalah lebar*/
+            width: 800px;
+            /* height adalah tinggi*/
+            height: 400px;
+        }
+        /*ini turunan dari class containeer*/
+        .container h3 {
+            font-size: 35px;
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            text-align: center;
+        }
+
+        .container p {
+            font-size: 20px;
+            text-align: center;
+            color: brown;
+        }
+        .utama{ 
+            width: 450px;
+            height:200px;
+            /*padding: top/bottom, right/left*/
+            padding: 10px 15px;
+            /*cek garis pada css menggunakan border: 2px solid green*/
+            border: 2px solid green;
+            background-color: bisque;
+        }
+        </style>
+        
+<div class="container">
+    <h3>property for css</h3>
+    <p>step by step cara belajar property css</p>
+<div class="utama"></div>
+<div class="ruangan"></div>
+
+</body>
+</html>

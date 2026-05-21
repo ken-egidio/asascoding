@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teman Bahaga Resto</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+         font-family:Arial, sans-serif;
+         background:#222;
+         color:#eee;
+         scroll-behavior:smooth;
+        }
+        
+    .navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:#333;
+  z-index:1000;
+}
+
+.logo{
+  color:#f39c12;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.nav-links{
+  display:flex;
+  list-style:none;
+}
+
+.nav-links li{
+  margin-left:15px;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  position:relative;
+  transition:0.3s;
+}
+
+/* hover animasi garis */
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:#f39c12;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#f39c12;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+
+#menu-toggle{
+  display:none;
+}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:25px;
+  height:3px;
+  background:#f39c12;
+  margin:3px 0;
+  transition:0.3s;
+}
+
+
+@media(max-width:768px){
+
+  .hamburger{display:flex;}
+
+  .nav-links{
+    position:fixed;
+    top:70px;
+    right:-100%;
+    width:200px;
+    height:100vh;
+    background:#111;
+    flex-direction:column;
+    padding:20px;
+    transition:0.3s;
+  }
+
+  .nav-links li{
+    margin:20px 0;
+  }
+
+  #menu-toggle:checked ~ .nav-links{
+    right:0;
+  }
+}
+
+.hero{
+    margin-top: 70px;
+    height: 500px;
+    background:url('../restoran2.png') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     text-align:center;
+}
+
+.hero h1{
+    color: #f39c12;
+    opacity: 0;
+    transform: translateY(30px);
+    animation:fadeUp 1s ease forwards ;
+}
+
+.hero p{
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.8s;
+}
+
+.hero h1:nth-child(1){
+    animation-delay:0.3s;
+}
+.hero h1:nth-child(2){
+    animation-delay:0.6s;
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0);}
+}
+
+.title{
+    text-align: center;
+    margin:40px 0 20px;
+    color: #f39c12;
+}
+
+.container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+}
+
+.menu-card{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:40px;
+  padding:0 2rem;
+}
+
+.menu-item{
+  background:#333;
+  width:300px;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+
+.menu-item:hover{
+  transform:translateY(-5px);
+}
+
+.menu-item img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.menu-item h3{
+  color:#f39c12;
+  margin:15px;
+}
+
+.menu-item p{
+  padding:0 15px 20px;
+  color:#ddd;
+}
+
+
+.news{
+  background:#333;
+  padding:15px;
+  width:250px;
+  transition:0.3s;
+}
+
+.news:hover{
+  transform:scale(1.05);
+  background:#444;
+}
+.tentang{
+  background:url('../ijoijo.webp') no-repeat center/cover;
+  height:500px;
+  margin:60px 0;
+  position:relative;
+}
+
+.tentang-info{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(0,0,0,0.6);
+  padding:2rem;
+  text-align:center;
+}
+
+
+.review{
+  width:250px;
+  background:#333;
+  padding:15px;
+  font-size:14px;
+}
+
+footer{
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    margin-top: 30px;
+}
+    </style>
+</head>
+<body>
+   <nav class="navbar">
+   <a href="#" class="logo">Teman bahagia </a>
+
+   <input type="checkbox" id="menu-toggle">
+
+   <label for="menu-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+   </label>
+
+   <ul class="nav-links">
+     <li><a href="#menu">Menu</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+
+
+   </nav>
+
+
+   <div class="hero">
+  <div>
+    <h1>Welcome</h1>
+    <h1>Teman Bahagia Resto</h1>
+    <p>Makanan enak & sederhana</p>
+  </div>
+</div>
+
+<h2 class="title" id="menu">Teman-Menu</h2>
+
+<div class="menu-card">
+
+  <div class="menu-item"><img src="../rendang.jpg"><h3>Rendang</h3><p>Lezat khas Minang.</p></div>
+  <div class="menu-item"><img src="../fried-2509089_1280.jpg"><h3>Nasi Goreng</h3><p>Gurih spesial.</p></div>
+  <div class="menu-item"><img src="../mie-goreng-saus-tiram.jpg"><h3>Mie Goreng</h3><p>Seafood segar.</p></div>
+  <div class="menu-item"><img src="../katsu.avif"><h3>Chicken Katsu</h3><p>Crispy Jepang.</p></div>
+  <div class="menu-item"><img src="../Ayam_geprek.png"><h3>Ayam Geprek</h3><p>Pedas mantap.</p></div>
+  <div class="menu-item"><img src="../sate ayam.jpg"><h3>Sate Ayam</h3><p>Bumbu kacang.</p></div>
+  <div class="menu-item"><img src="../bakso.jpg"><h3>Bakso</h3><p>Kuah gurih.</p></div>
+  <div class="menu-item"><img src="../ayambakar.avif"><h3>Ayam Bakar</h3><p>Smoky lezat.</p></div>
+  <div class="menu-item"><img src="../nasi-uduk-kobe.jpg"><h3>Nasi Uduk</h3><p>Wangi santan.</p></div>
+  <div class="menu-item"><img src="../capcay-saus-tiram.jpg"><h3>Capcay</h3><p>Sayur sehat.</p></div>
+    <div class="menu-item"><img src="../5-manfaat-kangkung-yang-sayang-dilewatkan.avif"><h3>Kangkung</h3><p>kangkung sehat</p></div>
+      <div class="menu-item"><img src="../pindang.jpg"><h3>Pindang</h3><p>Pindang palembang</p></div>
+
+</div>
+   <h2 class="title" id="menu">Teman Best seller</h2>
+   <div class="menu-card">
+    <div class="menu-item"><img src="../rendang.jpg"><h3>Rendang</h3><p>Lezat khas Minang.</p></div>
+    <div class="menu-item"><img src="../Ayam_geprek.png"><h3>Ayam Geprek</h3><p>Pedas mantap.</p></div>
+      <div class="menu-item"><img src="../katsu.avif"><h3>Chicken Katsu</h3><p>Crispy Jepang.</p></div>
+      <div class="menu-item"><img src="../pindang.jpg"><h3>Pindang</h3><p>Pindang palembang</p></div>
+  <div class="menu-item"><img src="../fried-2509089_1280.jpg"><h3>Nasi Goreng</h3><p>Gurih spesial.</p></div>
+   </div>
+
+    <h2 class="title" id="menu">Teman-Minuman</h2>
+    <div class="menu-card">
+
+  <div class="menu-item"><img src="../es teh.jpg"><h3>Es Teh</h3></div>
+  <div class="menu-item"><img src="../es-jeruk2.jpg"><h3>Es Jeruk</h3></div>
+  <div class="menu-item"><img src="../kopi-susu.jpg"><h3>Kopi Susu</h3></div>
+  <div class="menu-item"><img src="../chocolate.jpg"><h3>Chocolate Shake</h3></div>
+  <div class="menu-item"><img src="../thaitea.jpg"><h3>Thai Tea</h3></div>
+  <div class="menu-item"><img src="../matcha.jpg"><h3>Matcha Latte</h3></div>
+  <div class="menu-item"><img src="../milkshake.jpg"><h3>Milkshake</h3></div>
+  <div class="menu-item"><img src="../mangga.webp"><h3>Jus Mangga</h3></div>
+  <div class="menu-item"><img src="../kopi.png"><h3>Iced Americano</h3></div>
+  <div class="menu-item"><img src="../lemontea.avif"><h3>Lemon Tea</h3></div>
+
+</div>
+
+<h2 class="title" id="menu">Teman-Minuman Best seller</h2>
+<div class="menu-card">
+    <div class="menu-item"><img src="../matcha.jpg"><h3>Matcha Latte</h3></div>
+     <div class="menu-item"><img src="../chocolate.jpg"><h3>Chocolate Shake</h3></div>
+     <div class="menu-item"><img src="../thaitea.jpg"><h3>Thai Tea</h3></div>
+     <div class="menu-item"><img src="../kopi.png"><h3>Iced Americano</h3></div>
+
+</div>
+
+<h2 class="title" id="news">Teman-News</h2>
+<div class="menu-card">
+    <div class="menu-item"><img src="../best_places_to_enjoy_Live-music-jakarta.webp"><h3>Live music</h3><p>Live musik setiap hari jumat</p></div>
+    <div class="menu-item"><img src="../thaitea.jpeg"><h3>Brown sugar thai tea</h3><P>Minuman baru hadir!</P></div>
+    <div class="menu-item"><img src="../hemat.jpg"><h3>Lebih hemat dan enak</h3><p>Hemat 20%</p></div>
+    <div class="menu-item"><img src="../spaggheti.jpg"><h3>Menu baru hadir!</h3><p>Hemat 20%</p></div>
+</div>
+
+
+
+
+
+
+
+<h2 class="title">Apa Kata Pelanggan</h2>
+
+<div class="container">
+
+  <div class="review">"Enak banget" - Andi</div>
+  <div class="review">"Murah & kenyang" - Siti</div>
+
+</div>
+<h2 class="title" id="news">booking</h2>
+
+<div class="container">
+<div class="review">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, et.</div>
+</div>
+
+<div class="tentang" id="about">
+  <div class="tentang-info">
+    <h2>Tentang Kami</h2>
+    <p>Jam Operasional: 07:00AM - 24:00PM</p>
+    <p>Buka dari Senin-minggu (Libur saat hari nasional)</p>
+    <p>Menyediakan Fasilitas: Free karaoke, Kolam Ikan dan Kura-kura,</p>
+    <p>lahan parkir yang luas, 10 Ruangan VIP Dan Failitas indoor dan outdoor.</p>
+  </div>
+</div>
+<footer>
+© 2026 Teman Bahagia Resto
+</footer>
+
+
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+     /* css tanpa :root - semua nilai diiset gampang*/
+     *{
+        box-sizing: border-box;
+     }
+
+     body{
+        margin: 0;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        background: #fff9f0;
+        /*krem*/
+        color: #3b2a24;
+        /* coklat gelap*/
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+     }
+
+     .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 56px 20px;
+     }
+
+     .heading{
+        text-align: center;
+        margin-bottom: 44px
+     }
+     .heading .kecil{
+        display: block;
+        font-size: 13px;
+        letter-spacing: 6px;
+        color: #c8874e;
+        margin-bottom: 12px;
+     }
+     .heading h1{
+     font-family:Verdana, Geneva, Tahoma, sans-serif;
+     font-size: 56px;
+     margin: 0;
+     color: #412a25;
+     }
+
+     /* grid layanan 3 kolom pada layar besar, 2 kolom pada layar kecil, 1 kolom pad layar hp*/
+     .services-grid{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px 40px;
+        align-items: start;
+     }
+
+     .service-card{
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+     }
+     /* gambar kotak */
+     .service-image{
+        width: 220px;
+        height: 220px;
+        flex: 0 0 220px;
+        overflow: hidden;
+        border-radius: 4px;
+        background: #fff9f0;
+        display: inline-block;
+     }
+
+     .service-image img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+     }
+
+     .service-body{
+        flex: 1 1 auto;
+     }
+
+     .icon{
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #d9a665;
+        color: #2f1f1a;
+        font-weight: 700;
+        margin-right: 12px;
+        font-size: 18px;
+        flex-shrink: 0;
+     }
+
+     .service-title{
+        display: flex;
+        align-items: center;
+        margin: 0 0 10px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #2f1f1a;
+     }
+
+     .service-desc{
+        margin: 0;
+        color: #6a5751;
+        line-height: 1.7;
+     }
+
+     /*subtle hover for card*/
+     .service-card:hover .service-image {
+        transform: scale(1.02);
+        transition: transform 220ms ease;
+     }
+
+     /* responsive rules */
+     @media(max-width:1000px) {
+        .service-grid{
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .service-image{
+            width: 180px;
+            height: 180px;
+            flex-basis: 180px;
+        }
+
+        .heading h1 {
+            font-size: 48px;
+        }
+     }
+
+     @media(max-width: 700px) {
+        .service-grid{
+            grid-template-columns: 1fr;
+            gap: 26px;
+        }
+
+        .service-card {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .service-image{
+            width: 100%;
+            height: 260px;
+            flex-basis: auto;
+        }
+
+        .service-body{
+            width: 100%;
+        }
+     }
+
+     </style>
+</head>
+
+<body>
+   <main class="wrap">
+    <header class="heading">
+        <span class="kecil">our service</span>
+        <h1>fresh and organic beans</h1>
+    </header>
+
+    <section class="services-grid">
+        <article class="service-card">
+            <div class="service-image"><img src="iphone.jpg" alt="delivery" /></div>
+            <div class="service-body">
+                <h3 class="service-title"><span class="icon"></span>fastest door delivery</h3>
+                <p class="service-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repudiandae perspiciatis expedita odit dolore molestiae officia corporis aut itaque ratione enim.</p>
+            </div>
+        <article class="service-card">
+            <div class="service-image"><img src="kopek.jpeg" alt="delivery" /></div>
+            <div class="service-body">
+                <h3 class="service-title"><span class="icon"></span>fastest door delivery</h3>
+                <p class="service-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repudiandae perspiciatis expedita odit dolore molestiae officia corporis aut itaque ratione enim.</p>
+            </div>
+        <article class="service-card">
+            <div class="service-image"><img src="thumbbig-418000.webp" alt="delivery" /></div>
+            <div class="service-body">
+                <h3 class="service-title"><span class="icon"></span>fastest door delivery</h3>
+                <p class="service-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repudiandae perspiciatis expedita odit dolore molestiae officia corporis aut itaque ratione enim.</p>
+            </div>
+        <article class="service-card">
+            <div class="service-image"><img src="martabak.jpg" alt="delivery" /></div>
+            <div class="service-body">
+                <h3 class="service-title"><span class="icon"></span>fastest door delivery</h3>
+                <p class="service-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repudiandae perspiciatis expedita odit dolore molestiae officia corporis aut itaque ratione enim.</p>
+            </div>
+        <article class="service-card">
+            <div class="service-image"><img src="lumpia.jpg" alt="delivery" /></div>
+            <div class="service-body">
+                <h3 class="service-title"><span class="icon"></span>fastest door delivery</h3>
+                <p class="service-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repudiandae perspiciatis expedita odit dolore molestiae officia corporis aut itaque ratione enim.</p>
+            </div>
+        <article class="service-card">
+            <div class="service-image"><img src="minuman 1.jpg" alt="delivery" /></div>
+            <div class="service-body">
+                <h3 class="service-title"><span class="icon"></span>fastest door delivery</h3>
+                <p class="service-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repudiandae perspiciatis expedita odit dolore molestiae officia corporis aut itaque ratione enim.</p>
+            </div>
+        </article>
+
+    </section>
+   </main>
+
+    
+</body>
+</html>

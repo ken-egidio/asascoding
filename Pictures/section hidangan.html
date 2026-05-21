@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>section / content website</title>
+    <style>
+        *
+        /*bintang ini digunakan untuk menampilkan keseluruhan website*/
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html{
+            scroll-behavior: smooth;
+        }
+        section{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        section.menu_section{
+            position: relative;
+            background-color: black;
+            text-align: center;
+        }
+        section.menu-section.menu-selection::before
+        section.menu-section.menu-selection::before{
+position: absolute;
+content: normal;
+width: 300px;
+height: 130px;
+background-size: cover;
+top: 68px;
+left: 0;
+        }
+        section.menu_section::after{
+            height: 75px;
+            top: unset;
+            bottom: 80px;
+        }
+        section.menu_section h2{
+margin-bottom: 28px;
+width: 100%;
+        }
+        section.menu_section p{
+
+            font-size: 20px;
+            margin-bottom: 20px;
+            width: 100px;
+            border: 2px solid black;
+        }
+
+        div.produk-img{
+            transition: all,0,4s ease;
+            border-radius: 22px
+        }
+
+        div.produk img:hover{
+            transform: scale(0.5);
+            border-radius: 33px;
+
+        }
+
+        div.produk p{
+            margin-top: 22px;
+            font-weight: bold;
+        }
+        
+        
+        
+    </style>
+</head>
+<body>
+<section class="menu-section">
+    <h1>menampilkan menu-menu di website</h1>
+    <p>nikmati menu-menu yang ditampilkan didalam website</p>
+
+    <div class="produk">
+        <img src="sakamoto-days-trailer-sakamoto-skinny.avif" alt="">
+        <p>susu coklat</p>
+    </div>
+
+    <div class="produk">
+        <img src="sakamoto-days-season-1-episode-2.avif" alt="">
+        <p>skmto</p>
+    </div>
+</section>
+</body>
+</html>

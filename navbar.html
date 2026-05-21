@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navbar profesional</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar{
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            padding:  0 2rem;
+            height: 70px;
+        }
+        .navbar .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: rgb(32, 29, 14);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            list-style: none;
+            right: 100px;
+        }
+
+        .navbar .nav-links li {
+            margin-left: 2rem;
+        }
+        .navbar .nav-links a{
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition:  all 0.3  ease; 
+            padding: 0.5rem 0;
+        }
+
+        .navbar .nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(45deg purple, rgb(77, 38, 38));
+    transition: witdh o.3 ease;
+     }
+     .navbar .nav-links a:hover::after {
+        width: 100%;
+     }
+
+
+     .navbar .nav-links a:hover {
+        color: #667eea;
+        transform: translateY(-2px);
+     }
+
+
+    .navbar .nav-links a.active {
+        color: #667eea;
+    }
+
+    .navbar .nav-links a.active::after {
+        width: 100%;
+    }
+
+    .content{
+        padding: 2rem;
+        margin-top: 90px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero{
+        text-align: center;
+        padding: 4rem 2rem;
+        background: rgba(225,225,225,0.1);
+        border-radius: 20px;
+        margin-bottom: 2rem;
+        backdrop-filter: blur(10px);
+    }
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: white;
+    }
+
+    .hero p {
+     font-size: 1.2rem;
+     color: rgba(225,225,225,0.9);
+     line-height: 1.6;
+    }
+    /* hamburger menu styles */
+    .hamburger{
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: #333;
+        margin: 3px 0;
+        transition: 0.3s;
+    }
+    #menu-toggle {
+        display: none;
+    }
+
+    #menu-toggle:checked ~ .hamburger span:nth-child(1) {
+     transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    #menu-toggle:checked ~.hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+    #menu-toggle:checked ~ .hamburger span:nth-child(3) {
+     transform: rotate(45deg) translate(-5px, 6px);
+    }
+    @media(max-width: 768px) {
+    .navbar {
+        padding: 0 1rem;
+        height: 60px;
+    }
+    .navbar .logo {
+        font-size: 1.5rem;
+    }
+    .hamburger{
+        display: flex;
+    }
+    .navbar .nav-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background-color: aliceblue;
+    flex-direction: column;
+    padding: 1rem 0;
+    box-shadow:  0 2px 20px rgba(0,0,0,0.1);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    }
+    #menu-toggle:checked ~ .nav-links {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    .navbar .nav-links li{
+        margin: 0.5rem 0;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p{
+    font-size: 1rem;
+   }
+}
+   
+    </style>
+</head>
+<body>
+
+    <nav class="navbar"  >
+        <a href="#" class="logo">mywebsite</a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+       <ul class="nav-links">
+        <li><a href="home" class="active">home</a></li>
+        <li><a href="about">about</a></li>
+        <li><a href="services">home</a></li>
+        <li><a href="contact">contact</a></li>
+       </ul>
+    </nav>
+
+<div class="content" >
+    <section class="hero">
+        <h1>navbar proffesional dengan html & css</h1>
+        <p>selamat datang di website kami navbar ini dirancang dengan tampilan modern dan responsif menggunakan hanya html</p>
+    </section>
+
+    <section id="about" >
+        <h2>tentang kami</h2>
+        <p>kami menyediakan layanan trebaik untuk keutuhan anda dengan desain  desain yang elegan  dan fungsional website ini siap
+             memberikan pengalaman yang menyenangkan</p>
+    </section>
+
+    
+    <section  id="services">
+        <h2>layanan kami</h2>
+    <p>berbagai layanan yang kami tawarkan termasuk pengembangan web desain grafis dan konsultasi it semua dengan kualitas tinggi</p>
+    </section>
+
+    <section  id="contact" >
+        <h2>kontak</h2>
+    <p>hubungi kami melalui email atau menelpon untuk informasi  lebih lanjut kami siap membantu anda</p>
+    </section>
+    
+</div>
+    
+</body>
+</html>

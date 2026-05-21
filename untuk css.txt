@@ -1,0 +1,27 @@
+untuk css itu ada 3 selector umum 
+dipake
+1. selection tag html contoh {<p>,,<tr>,<table>}dst
+   yang berhubungan dengan tag html
+2. selection class = kalua di css mengunakan .{titik}
+ dan di htmal menggunakan class
+3. selector id = kalua di css menggunakan #{kress>} dan html
+   menggunakan ID
+
+4.ul>li*4 contoh cepat membuat list
+
+
+
+
+
+p/*mengatur warna tulis menjadi merah*/
+p{
+color:red;
+}
+
+/*menambahkan margin 20px di sekitar elemen*/
+div{
+
+margin 20px;	
+
+
+untuk input jangan pakai spasi nanti gak jalan!!!

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teman Bahagia Resto</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#222;
+  color:#eee;
+  scroll-behavior:smooth;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:#333;
+  z-index:1000;
+}
+
+.logo{
+  color:#f39c12;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* NAV */
+.nav-links{
+  display:flex;
+  list-style:none;
+}
+
+.nav-links li{
+  margin-left:15px;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  position:relative;
+  transition:0.3s;
+}
+
+/* hover animasi garis */
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:#f39c12;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#f39c12;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* ================= HAMBURGER ANIMASI ================= */
+#menu-toggle{
+  display:none;
+}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:25px;
+  height:3px;
+  background:#f39c12;
+  margin:3px 0;
+  transition:0.3s;
+}
+
+/* animasi X */
+#menu-toggle:checked + .hamburger span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+#menu-toggle:checked + .hamburger span:nth-child(2){
+  opacity:0;
+}
+#menu-toggle:checked + .hamburger span:nth-child(3){
+  transform:rotate(-45deg) translate(5px,-5px);
+}
+
+/* mobile menu */
+@media(max-width:768px){
+
+  .hamburger{display:flex;}
+
+  .nav-links{
+    position:fixed;
+    top:70px;
+    right:-100%;
+    width:200px;
+    height:100vh;
+    background:#111;
+    flex-direction:column;
+    padding:20px;
+    transition:0.3s;
+  }
+
+  .nav-links li{
+    margin:20px 0;
+  }
+
+  #menu-toggle:checked ~ .nav-links{
+    right:0;
+  }
+}
+
+/* ================= HERO ANIMASI ================= */
+.hero{
+  margin-top:70px;
+  height:500px;
+  background:url('../restoran2.png') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  color:#f39c12;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp 1s ease forwards;
+}
+
+.hero p{
+  opacity:0;
+  animation:fadeUp 1s ease forwards;
+  animation-delay:0.8s;
+}
+
+.hero h1:nth-child(1){animation-delay:0.3s;}
+.hero h1:nth-child(2){animation-delay:0.6s;}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= TITLE ================= */
+.title{
+  text-align:center;
+  margin:40px 0 20px;
+  color:#f39c12;
+}
+
+/* ================= CARD ================= */
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:10px;
+}
+
+.card{
+  width:250px;
+  background:#333;
+  border-radius:8px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+.card h3{
+  color:#f39c12;
+  padding:10px;
+}
+
+.card p{
+  padding:0 10px 15px;
+}
+
+/* ================= NEWS ANIMASI ================= */
+.news{
+  background:#333;
+  padding:15px;
+  width:250px;
+  transition:0.3s;
+}
+
+.news:hover{
+  transform:scale(1.05);
+  background:#444;
+}
+
+/* ================= REVIEW ================= */
+.review{
+  width:250px;
+  background:#333;
+  padding:15px;
+  font-size:14px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+  margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+  <a href="#" class="logo">Teman Bahagia</a>
+
+  <input type="checkbox" id="menu-toggle">
+
+  <label for="menu-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Welcome</h1>
+    <h1>Teman Bahagia Resto</h1>
+    <p>Makanan enak & sederhana</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<h2 class="title" id="menu">Menu</h2>
+
+<div class="container">
+
+  <div class="card">
+    <img src="../rendang.jpg">
+    <h3>Rendang</h3>
+    <p>Lezat dan empuk</p>
+  </div>
+
+  <div class="card">
+    <img src="../nasi-goreng.jpg">
+    <h3>Nasi Goreng</h3>
+    <p>Rasa rumahan</p>
+  </div>
+
+  <div class="card">
+    <img src="../mie.jpg">
+    <h3>Mie Goreng</h3>
+    <p>Sederhana enak</p>
+  </div>
+
+</div>
+
+<!-- NEWS (ADA ANIMASI HOVER) -->
+<h2 class="title" id="news">News</h2>
+
+<div class="container">
+
+  <div class="news">
+    Promo diskon masih berjalan minggu ini.
+  </div>
+
+  <div class="news">
+    Menu baru sedang diuji chef.
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+<h2 class="title" id="about">About</h2>
+
+<div style="text-align:center;padding:20px;">
+  Restoran sederhana dengan makanan rumahan.
+</div>
+
+<!-- REVIEW -->
+<h2 class="title">Apa Kata Pelanggan</h2>
+
+<div class="container">
+
+  <div class="review">"Enak banget" - Andi</div>
+  <div class="review">"Murah & kenyang" - Siti</div>
+
+</div>
+
+<footer>
+© 2026 Teman Bahagia Resto
+</footer>
+
+</body>
+</html>

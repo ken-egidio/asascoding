@@ -1,0 +1,19 @@
+tr {
+padding:16px;
+border-radius: 3px;
+}
+
+td{
+    background-color: rgb(103, 8, 8);
+    padding:10px;
+}
+
+td:nth-child(even) 
+{
+    background-color: rgb(8, 50, 112);
+}
+
+td: :hover
+{A
+background-color : yellow;
+}

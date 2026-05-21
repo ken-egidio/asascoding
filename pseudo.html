@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pseudo css (class dan Element)</title>
+</head>
+<!-- hover-menargetkan element saat kursor di atasnya
+ focus-menargetkan elemen saat berada dalam fokus seperti input yang sedang diketik
+ nth-child(n)-menargetkan element berdasarkan urutan mereka dalam induknya
+ first child-menargetkan element yang merupakan anak pertama dari induknya
+ last child-menargetkan elemen yang merupakan anak terakhir dari induknya
+-->
+<style>
+    /*pseudo class titik dua nya hanya satu*/
+    input:focus {border-color: blue;}
+    p:first-child {font-size: 20px;}
+    .simbol:hover
+    {
+        width: 105px;
+        height:400px ;
+        background-color: chartreuse;
+        border-color: black;
+        
+    }
+
+.container h2 span:first-child{
+    color: chocolate;
+  /* f warna */  
+}
+
+.container h2 span:last-child{
+    color: chocolate;
+  /* f warna */  
+}
+/* pseudo elements karna titik duanya hanya satu
+untuk ::before/ ::after tambahkan content */
+p::first-letter {font-size: 200%;color: blueviolet;}
+P::before {content: "saya html"; font-weight: bold;}
+P::after{content: "ready"; color: rgb(43, 226, 55);}
+
+
+.utama{
+    width: 450px;
+    height: 200px;
+}
+    </style>
+<body>
+    <input type="text" placeholder="masukkan nama saya">
+    <div class="container">
+        <div class="konten">
+            <h4><span>j</span>udul<span>f</span>ilm</h4>       
+    <div class="simbol">klik saya</div>
+     <h2><span>f</span>ilm<span>b</span>aru</h2>
+    </div>
+    <div class="simbol">
+    </div>
+
+    <button class="simbol"></
+
+</body>
+</html>

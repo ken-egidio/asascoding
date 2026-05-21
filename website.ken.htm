@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teman Bahagia Resto</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:#222;
+  color:#eee;
+  scroll-behavior:smooth;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  height:70px;
+  background:#333;
+  z-index:1000;
+}
+
+.navbar .logo{
+  font-size:1.8rem;
+  color:#f39c12;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* NAV LINKS */
+.nav-links{
+  display:flex;
+  list-style:none;
+}
+
+.nav-links li{margin-left:2rem;}
+
+.nav-links a{
+  color:#fff;
+  text-decoration:none;
+  position:relative;
+  padding:5px 0;
+  transition:0.3s;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0%;
+  height:2px;
+  background:#f39c12;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#f39c12;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* ================= HAMBURGER ================= */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:25px;
+  height:3px;
+  background:#f39c12;
+  margin:3px 0;
+  transition:0.3s;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width:768px){
+
+  .hamburger{display:flex;}
+
+  .nav-links{
+    position:fixed;
+    top:70px;
+    right:-100%;
+    width:200px;
+    height:100%;
+    background:#111;
+    flex-direction:column;
+    padding-top:2rem;
+    transition:0.3s;
+  }
+
+  .nav-links li{
+    margin:1.5rem 0;
+    text-align:center;
+  }
+
+  #menu-toggle:checked ~ .nav-links{
+    right:0;
+  }
+
+  #menu-toggle:checked + .hamburger span:nth-child(1){
+    transform:rotate(45deg) translate(5px,5px);
+  }
+
+  #menu-toggle:checked + .hamburger span:nth-child(2){
+    opacity:0;
+  }
+
+  #menu-toggle:checked + .hamburger span:nth-child(3){
+    transform:rotate(-45deg) translate(5px,-5px);
+  }
+}
+
+/* ================= HERO ================= */
+.resto{
+  background:url('../restoran2.png') no-repeat center/cover;
+  height:700px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero-text h1{
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp 1s ease forwards;
+}
+
+.hero-text h1:nth-child(1){animation-delay:0.3s;}
+.hero-text h1:nth-child(2){
+  animation-delay:0.8s;
+  color:#f39c12;
+}
+
+.hero-text p{
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp 1s ease forwards;
+  animation-delay:1.3s;
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= TITLE ================= */
+.our{
+  text-align:center;
+  margin:80px 0 40px;
+  color:#f39c12;
+  font-size:2.5rem;
+}
+
+/* ================= MENU ================= */
+.menu-card{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:40px;
+  padding:0 2rem;
+}
+
+.menu-item{
+  background:#333;
+  width:300px;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+
+.menu-item:hover{
+  transform:translateY(-5px);
+}
+
+.menu-item img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.menu-item h3{
+  color:#f39c12;
+  margin:15px;
+}
+
+.menu-item p{
+  padding:0 15px 20px;
+  color:#ddd;
+}
+
+/* ================= REVIEW ================= */
+.review img{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:15px auto 0;
+  display:block;
+  border:2px solid #f39c12;
+}
+
+.review h3{
+  text-align:center;
+  margin:10px 0 5px;
+}
+
+.review small{
+  display:block;
+  text-align:center;
+  padding-bottom:20px;
+  color:#ccc;
+  font-size:12px;
+}
+
+/* ================= ABOUT ================= */
+.tentang{
+  background:url('../ijoijo.webp') no-repeat center/cover;
+  height:500px;
+  margin:60px 0;
+  position:relative;
+}
+
+.tentang-info{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(0,0,0,0.6);
+  padding:2rem;
+  text-align:center;
+}
+
+/* ================= MAP ================= */
+.maps{margin:40px;}
+.maps iframe{width:100%;height:300px;border:0;}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:30px;
+  background:#111;
+  color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR FIX -->
+<nav class="navbar">
+
+  <a href="#" class="logo">Teman Bahagia Resto</a>
+
+  <input type="checkbox" id="menu-toggle">
+
+  <label for="menu-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#direction">Direction</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+<div class="resto">
+  <div class="hero-text">
+    <h1>WELCOME TO</h1>
+    <h1>Teman Bahagia Resto</h1>
+    <p>Rasakan pengalaman kuliner terbaik</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="our" id="menu">Best Seller</div>
+<div class="menu-card">
+
+  <div class="menu-item"><img src="../rendang.jpg"><h3>Rendang</h3><p>Lezat khas Minang.</p></div>
+  <div class="menu-item"><img src="../fried-2509089_1280.jpg"><h3>Nasi Goreng</h3><p>Gurih spesial.</p></div>
+  <div class="menu-item"><img src="../mie-goreng-saus-tiram.jpg"><h3>Mie Goreng</h3><p>Seafood segar.</p></div>
+  <div class="menu-item"><img src="../katsu.avif"><h3>Chicken Katsu</h3><p>Crispy Jepang.</p></div>
+  <div class="menu-item"><img src="../Ayam_geprek.png"><h3>Ayam Geprek</h3><p>Pedas mantap.</p></div>
+  <div class="menu-item"><img src="../sate ayam.jpg"><h3>Sate Ayam</h3><p>Bumbu kacang.</p></div>
+  <div class="menu-item"><img src="../bakso.jpg"><h3>Bakso</h3><p>Kuah gurih.</p></div>
+  <div class="menu-item"><img src="../ayambakar.avif"><h3>Ayam Bakar</h3><p>Smoky lezat.</p></div>
+  <div class="menu-item"><img src="../nasi-uduk-kobe.jpg"><h3>Nasi Uduk</h3><p>Wangi santan.</p></div>
+  <div class="menu-item"><img src="../capcay-saus-tiram.jpg"><h3>Capcay</h3><p>Sayur sehat.</p></div>
+
+</div>
+
+<!-- MINUMAN -->
+<div class="our">Minuman</div>
+<div class="menu-card">
+
+  <div class="menu-item"><img src="../es-teh.jpg"><h3>Es Teh</h3></div>
+  <div class="menu-item"><img src="../es-jeruk.jpg"><h3>Es Jeruk</h3></div>
+  <div class="menu-item"><img src="../kopi.jpg"><h3>Kopi Susu</h3></div>
+  <div class="menu-item"><img src="../choco.jpg"><h3>Chocolate Shake</h3></div>
+  <div class="menu-item"><img src="../thai-tea.jpg"><h3>Thai Tea</h3></div>
+  <div class="menu-item"><img src="../matcha.jpg"><h3>Matcha Latte</h3></div>
+  <div class="menu-item"><img src="../milkshake.jpg"><h3>Milkshake</h3></div>
+  <div class="menu-item"><img src="../jus.jpg"><h3>Jus Mangga</h3></div>
+  <div class="menu-item"><img src="../americano.jpg"><h3>Iced Americano</h3></div>
+  <div class="menu-item"><img src="../lemon.jpg"><h3>Lemon Tea</h3></div>
+
+</div>
+
+<!-- NEWS -->
+<div class="our" id="news">News & Promo</div>
+<div class="menu-card">
+
+  <div class="menu-item"><img src="../hemat.jpg"><h3>Promo Hemat</h3><p>Diskon 20%</p></div>
+  <div class="menu-item"><img src="../spaggheti.jpg"><h3>Menu Baru</h3><p>Spaghetti hadir</p></div>
+  <div class="menu-item"><img src="../best_places_to_enjoy_Live-music-jakarta.webp"><h3>Live Music</h3><p>Setiap Jumat</p></div>
+  <div class="menu-item"><img src="../thaitea.jpeg"><h3>Minuman Baru</h3><p>Thai Tea Brown Sugar</p></div>
+
+</div>
+
+<!-- REVIEW -->
+<div class="our">Apa Kata Pelanggan</div>
+<div class="menu-card">
+
+  <div class="menu-item review">
+    <img src="../andre.jpg">
+    <h3>Andi</h3>
+    <small>"Enak!"</small>
+  </div>
+
+  <div class="menu-item review">
+    <img src="../nina.jpg">
+    <h3>Siti</h3>
+    <small>"Murah & nyaman"</small>
+  </div>
+
+  <div class="menu-item review">
+    <img src="../budi.jpg">
+    <h3>Budi</h3>
+    <small>"Mantap"</small>
+  </div>
+
+  <div class="menu-item review">
+    <img src="../siti.jpg">
+    <h3>Rina</h3>
+    <small>"Segar"</small>
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+<div class="tentang" id="about">
+  <div class="tentang-info">
+    <h2>Tentang Kami</h2>
+    <p>Jam Operasional: 07:00AM - 24:00PM</p>
+    <p>Buka dari Senin-minggu (Libur saat hari nasional)</p>
+    <p>Menyediakan Fasilitas: Free karaoke, Kolam Ikan dan Kura-kura,</p>
+    <p>lahan parkir yang luas, 10 Ruangan VIP Dan Failitas indoor dan outdoor.</p>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="maps" id="direction">
+  <iframe src="https://www.google.com/maps?q=palembang&output=embed"></iframe>
+</div>
+
+<footer>
+  © 2026 Teman Bahagia Resto
+</footer>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

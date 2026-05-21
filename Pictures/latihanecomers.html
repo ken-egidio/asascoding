@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>product</title>
+    <style>
+body{
+            margin: 0;
+            font-family: Arial;
+            background: wheat;
+        }
+        
+        /*header*/
+        
+
+        /* container */
+        .product-container {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+       gap: 20px;
+       padding: 40px;
+        }
+     .wok {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+       gap: 20px;
+       padding: 40px;
+        }
+
+        /* card */
+        .card{
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeup 0.8s forwards;
+
+        }
+        
+
+        /* stagger effect */
+        .card:nth-child(1){ animation-delay: 0.2s; }
+        .card:nth-child(2){ animation-delay: 0.4s; }
+        .card:nth-child(3){ animation-delay: 0.6s; }
+        .card:nth-child(4){ animation-delay: 0.8s; }
+
+        /* image */
+        .image{
+            height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: azure;
+        }
+        .image{
+            height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: rgb(34, 183, 183);
+        }
+        .omg{
+            height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #fff0f5;
+        }
+        .gogok{
+            height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: rgb(160, 156, 141);
+        }
+        .kokop{
+            height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: aqua;
+        }
+        
+        
+
+        /* shimmer effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(900deg,transparent,rgba(255,255,255,0.5),transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* button*/
+        button{
+            background: #111;
+            color: azure;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: red;
+            transform: scale(1.1);
+        }
+        .card:hover{
+            transform: perspective(100px) rotate(8deg) scale(1.05);
+            transition: 0.5s;
+        }
+
+        /* animations */
+        @keyframes fadeup {
+
+            to {
+                transform: translateY(0);
+                opacity: 2;
+            }
+        }
+
+        @keyframes shimmer {
+            100%{
+                left: 100%;
+            }
+        }
+        .g{
+        text-align: center;
+        }
+
+        .mok{
+            text-align: center;
+        }
+        .h6{
+            color: blue;
+        }
+        .h7{
+            color: blue;
+        }
+        .h8{
+            color: blue;
+        }
+        .kokop{
+            background-color: aquamarine;
+        }
+        
+        .ikan{
+             height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: rgb(80, 90, 90);
+        }
+
+        .wkwk{
+        height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: rgb(123, 34, 183);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="g"><h1>Featured Product</h1></div>
+     
+    <section class="product-container">
+        <div class="card">
+            <div class="wkwk shimmer"></div>
+            <div class="image1"></div>
+            <h3>earphone</h3>
+            <p class="price">Rp1.500.000</p>
+            <button>beli sekarang</button>
+        </div>
+
+        <div class="card">
+        <div class="ikan shimmer"></div>
+        <div class=""></div>
+        <h3>headset</h3>
+        <p class="price">Rp2.000.000</p>
+        <button>beli sekarang</button>
+        </div>
+
+
+        <div class="card">
+            <div class="image shimmer"></div>
+            <div class=""></div>
+            <h3>jam</h3>
+            <p class="price">Rp3.500.000</p>
+             <button>beli sekarang</button>
+        </div>
+        
+
+    </section>
+ <header class="mok"><h1>shop by category</h1></header>
+    <section class="wok">
+        <div class="card">
+            <div class="tutut shimmer"></div>
+            <h3>iphone</h3>
+            <h6>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis accusantium inventore quis est nulla quos.</h6>
+             <div class="h7"><h6>
+                    view aksesories
+                </h6></div>
+                
+            <div class="gogok shimer"></div>
+            <div class=""></div>
+            
+            <p class="price">Rp1.500.000</p>
+            <button>beli sekarang</button>
+        </div>
+
+        <div class="card">
+            <h3>panci</h3>
+            <h6>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis accusantium inventore quis est nulla quos.</h6>
+         <div class="h8"><h6>
+                    view aksesories
+                </h6></div>
+                
+            <div class="kokop shimmer"></div>
+        <div class=""></div>
+    
+        <p class="price">Rp2.000.000</p>
+        <button>beli sekarang</button>
+        </div>
+
+
+        <div class="card">
+            <div class=""></div>
+            <h3>sound system</h3>
+            <h6>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Debitis accusantium inventore quis est nulla quos.
+                <div class="h6"><h6>
+                    view aksesories
+                </h6></div>
+                
+            <div class="image shimmer"></div>
+            
+            </h6>
+            <div class="">.</div>
+            
+            
+            <p class="price">Rp3.500.000</p>
+             <button>beli sekarang</button>
+        </div>
+    </section>
+  
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contoh tata letak css</title>
+    
+    <style>
+        /*mengatur tata letak flexbox*/
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: aliceblue;
+
+        }
+
+        /*mengatur kotak dengan posisi dan ukuran tertentu*/
+        .box{
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background-color: greenyellow;
+            margin: 20px;
+        }
+    
+        /* mengatur elemen gambar dengab float*/
+        .image{
+            float: left;
+            width: 100px;
+            height: 100px;
+            background-color: brown;
+            margin: 10px;
+        }
+        .grid-container {display: grid;  grid-template-columns: repeat(3,lfr)};
+        
+        
+        
+        
+    </style>
+</head>
+<body>
+<!--kontainer flexbox-->
+<div class="container"></div>
+<div class="box"></div>
+<div class="box"></div>
+<div class="box"></div>
+
+<!--elemen gambar dengan float-->
+<div>
+    <div class="image">image 1</div>
+     <div class="image">image 2</div>
+      <div class="image">image 3</div>
+       
+      <div class="grid-item">item 1</div>
+      <div class="grid-item">item 2</div>
+      <div class="grid-item">item 3</div>
+      <div class="grid-item">item 4</div>
+      <div class="grid-item">item 5</div>
+      <div class="grid-item">item 6</div>
+</div>
+</body>
+</html>

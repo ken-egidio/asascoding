@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>leran code with us</title>
+</head>
+<body>
+    <h1>learn code with us</h1>
+    <style>
+  body{
+            background-color: rgb(71, 37, 220);
+            height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    .login-container
+    {
+        position: relative;
+        background-color:white;
+        padding: 100px;
+        border-radius: 12px;
+        margin-top: 50%;
+        margin-left: 50%;
+
+        margin: 12% 0 0 60%;
+        width: 300px;
+        box-shadow: 0 0 15px orange;
+        color: brown;
+    }
+    .login-container::before,
+    .login-container::after 
+    {
+        content:"";
+        position: absolute;
+        top:-10px;
+        left:-100;
+        right: -150px;
+        bottom: -10px;
+        border-radius: 15px;
+        z-index: -1;
+
+    }
+
+    .login-container::before{
+        border: 2px solid orange;
+    }
+    .login-container::after{
+        border: 2px solid grey;
+    }
+
+    .login-container h2{
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 30px;
+    }
+
+    .login-container h3 span:first-child{
+        color: orange;
+    }
+
+
+    .login-container h2 span:last-child{
+        color: red;
+    }
+    .login-container label{
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+.login-container-input[type="text"]:focus,
+.login-container input[type="password"]:focus
+{
+    border: 5px  solid  pink;
+    background-color: blue;
+    color:black;
+}
+
+.btn-container{
+    display: flex;
+    justify-self: space-between;
+}
+
+.btn {
+    width: 35%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: blueviolet;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 3s;
+}
+
+
+.btn:hover{
+    background-color: orange;
+    color:white;
+}
+
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2><span></span><span>l</span>ogin</h2>
+    <form action="">
+        <label for="username">username</label>
+        <input type="text" id="username" name="username">
+        <label for="password">password</label>
+        <!--type = password untuk password-->
+        <input type="text" id="password" 
+        name="password">
+        <div class="btn-container">
+            <label for="email">email</label>
+            <input type="text">
+
+    </form>
+</div>
+       
+   
+   
+</div>
+</body>
+</html>

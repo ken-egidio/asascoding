@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teman Bahagia Resto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    :root{
+      --primary:#f39c12;
+      --secondary:#ffbe3b;
+      --dark:#111;
+      --card:#1f1f1f;
+      --text:#f5f5f5;
+    }
+
+    html{scroll-behavior:smooth;}
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(180deg,#1a1a1a,#101010);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    section{padding:80px 20px;}
+
+    .navbar{
+      position:fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 40px;
+      background:rgba(0,0,0,0.75);
+      backdrop-filter:blur(12px);
+      z-index:1000;
+      box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    }
+
+    .logo{
+      color:var(--primary);
+      font-size:1.7rem;
+      font-weight:700;
+      text-decoration:none;
+    }
+
+    .nav-links{display:flex;list-style:none;gap:28px;}
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0;
+      height:2px;
+      background:var(--primary);
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{width:100%;}
+    .nav-links a:hover{color:var(--primary);}
+
+    .resto{
+      background:url('../restoran2.png') center/cover fixed;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+    }
+
+    .resto::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.75));
+    }
+
+    .hero-text{position:relative;z-index:2;max-width:800px;padding:20px;}
+
+    .hero-text h1{
+      font-size:4rem;
+      margin-bottom:15px;
+      animation:fadeUp 1s ease forwards, glow 2s infinite alternate;
+    }
+
+    .hero-text p{
+      font-size:1.2rem;
+      margin-bottom:30px;
+      opacity:0.95;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(40px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    @keyframes glow{
+      from{text-shadow:0 0 10px rgba(243,156,18,.4);}
+      to{text-shadow:0 0 30px rgba(243,156,18,.9);}
+    }
+
+    .btn{
+      display:inline-block;
+      background:linear-gradient(45deg,var(--primary),var(--secondary));
+      padding:14px 32px;
+      border-radius:50px;
+      text-decoration:none;
+      color:#fff;
+      font-weight:600;
+      transition:0.3s;
+      box-shadow:0 8px 25px rgba(243,156,18,.35);
+    }
+
+    .btn:hover{transform:translateY(-4px) scale(1.03);}
+
+    .promo{
+      background:url('../promo.jpg') center/cover;
+      min-height:320px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+    }
+
+    .promo::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.6);
+    }
+
+    .promo-text{position:relative;z-index:2;}
+    .promo-text h2{font-size:3rem;color:var(--primary);}
+
+    .running-text{
+      background:var(--primary);
+      color:#111;
+      overflow:hidden;
+      white-space:nowrap;
+      padding:14px 0;
+      font-weight:700;
+    }
+
+    .running-text span{
+      display:inline-block;
+      padding-left:100%;
+      animation:slide 16s linear infinite;
+    }
+
+    @keyframes slide{
+      from{transform:translateX(0);}
+      to{transform:translateX(-100%);}
+    }
+
+    h2.section-title{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:50px;
+      color:var(--primary);
+    }
+
+    .menu-card,.chef-container{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:30px;
+    }
+
+    .menu-item,.chef-card{
+      width:280px;
+      background:linear-gradient(145deg,#252525,#1a1a1a);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 15px 35px rgba(0,0,0,0.35);
+      transition:0.4s;
+      position:relative;
+    }
+
+    .menu-item:hover,.chef-card:hover{
+      transform:translateY(-12px) scale(1.03);
+    }
+
+    .menu-item img,.chef-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .menu-item h3,.chef-card h3{
+      padding:18px;
+      text-align:center;
+    }
+
+    .menu-item::before{
+      content:'Lihat Detail';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.65);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      opacity:0;
+      transition:0.4s;
+      font-weight:600;
+    }
+
+    .menu-item:hover::before{opacity:1;}
+
+    .video-section{
+      background:linear-gradient(180deg,#181818,#0f0f0f);
+      text-align:center;
+    }
+
+    .video-wrapper{
+      max-width:1000px;
+      margin:0 auto;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 20px 50px rgba(0,0,0,0.45);
+    }
+
+    .video-wrapper video{
+      width:100%;
+      display:block;
+    }
+
+    .maps iframe{
+      width:100%;
+      height:380px;
+      border:none;
+      filter:grayscale(20%) contrast(1.1);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px 20px;
+      background:#0b0b0b;
+      color:#bbb;
+    }
+
+    @media(max-width:768px){
+      .hero-text h1{font-size:2.7rem;}
+      .navbar{padding:15px 20px;}
+      .nav-links{gap:15px;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">Teman Bahagia Resto</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#chef">Chef</a></li>
+      <li><a href="#lokasi">Lokasi</a></li>
+    </ul>
+  </nav>
+
+  <section class="resto">
+    <div class="hero-text">
+      <h1>Teman Bahagia Resto</h1>
+      <p>Rasakan pengalaman kuliner terbaik dengan cita rasa autentik, suasana nyaman, dan pelayanan istimewa.</p>
+      <a href="#menu" class="btn">Lihat Menu</a>
+    </div>
+  </section>
+
+  <section class="promo">
+    <div class="promo-text">
+      <h2>Promo 20%</h2>
+      <p>Setiap Hari Jumat untuk semua menu pilihan</p>
+    </div>
+  </section>
+
+  <div class="running-text">
+    <span>🔥 Promo Spesial • Live Music • Menu Baru • Tempat Nyaman • Reservasi Sekarang • Kualitas Premium 🔥</span>
+  </div>
+
+  <section id="menu">
+    <h2 class="section-title">Menu Favorit</h2>
+    <div class="menu-card">
+      <div class="menu-item">
+        <img src="../rendang.jpg" alt="Rendang">
+        <h3>Rendang</h3>
+      </div>
+      <div class="menu-item">
+        <img src="../fried-2509089_1280.jpg" alt="Nasi Goreng">
+        <h3>Nasi Goreng</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="video-section" id="video">
+    <h2 class="section-title">Suasana Resto Kami</h2>
+    <div class="video-wrapper">
+      <video controls autoplay muted loop>
+        <source src="dreamina-2026-04-26-8512-Slow zoom from the chef cooking to a ste....mp4" type="video/mp4">
+        Browser Anda tidak mendukung video.
+      </video>
+    </div>
+  </section>
+
+  <section class="chef" id="chef">
+    <h2 class="section-title">Chef Kami</h2>
+    <div class="chef-container">
+      <div class="chef-card">
+        <img src="../chef1.jpg" alt="Chef Andi">
+        <h3>Chef Andi</h3>
+      </div>
+      <div class="chef-card">
+        <img src="../chef2.jpg" alt="Chef Budi">
+        <h3>Chef Budi</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="maps" id="lokasi">
+    <iframe src="https://www.google.com/maps?q=palembang&output=embed" loading="lazy"></iframe>
+  </section>
+
+  <footer>
+    © 2026 Teman Bahagia Resto • Dibuat dengan penuh cita rasa
+  </footer>
+
+</body>
+</html>
